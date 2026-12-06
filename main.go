@@ -237,6 +237,7 @@ func ragHandler(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(ragResponse{Answer: answer})
 }
 func main() {
+	loadConfig()
 	initDB()
 
 	http.HandleFunc("/chat", chatHandler)
